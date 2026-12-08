@@ -133,3 +133,11 @@ DB 함수·자동 저장·polling·인증 경로 변경 전 [사용량 사고와
 - 전공 가치관(`values`, 진행률 2/4)은 `features/major-values/`의 독립적인 대화·메타데이터 조회·근거 검증·학생 확인 기능을 사용한다. 기존 전공 ID·순위와 전공별 키워드 원문을 관심사별로 보존하고 실제 `get_major_value_context` RPC로 설명·키워드·메타데이터를 조회한다. 왜 그 키워드에 관심이 있는지 먼저 묻고 학생이 말한 계기·끌리는 이유에서 중요한 기준과 방향으로 대화를 이어간다. 관심 초점 확인은 이유를 이해하는 데 필요한 경우에만 보조적으로 사용하며 연결은 학생 확인 후에만 공동 가설로 사용한다. 실제 학생 발언 참조, 잠정/확인/수정/제외, 조건·예외, 건너뛰기·조기 종료를 관리하고 확인된 문장과 남은 관심사를 `outputs.values`로 전달한다. Flow draft와 사용자별 sessionStorage에 저장하고 시작 화면에서 재입력 없이 재개한다. 브랜딩 `_lib/resume.ts`와 context의 `resumedMajors`가 재개 입력을 연결하며 공통 코어는 변경하지 않는다. 서버 함수는 컨설턴트·관리자 권한을 검증한다. 모델 설정은 `OPENAI_MAJOR_VALUES_MODEL`(기본 `gpt-5.6-luna`)이며 재료함·exploration에는 의존하지 않는다. 전체 검토에는 대화 시작과 근거가 있는 잠정 결과 샘플을 제공한다. 저장 범위·검증 명령·한계는 `docs/major-values-exploration.md`를 참고한다.
 - 이전 이동도 누적 산출물과 방향을 담은 `user.submit`으로 처리한다. 일반 `user.back`은 노드의 기존 입력을 덮어쓰므로, 이 구조 변경 시 입력 보존을 확인한다. 공통 Flow의 단계별 draft를 사용한다. 가치관 탐색은 같은 탭의 sessionStorage에서도 재개할 수 있으나 브랜딩 산출물·대화의 서버 영속 저장은 연결하지 않았다.
 - 전체 검토는 관리자·컨설턴트에게 제공하며 `_lib/review.ts`에서 도입 → 4개 산출물 → 모아보기로 구성한다. `전공 세부 키워드`의 하위 화면은 `1순위 전공`, `추가 전공`, `키워드 작성`을 같은 검토 단계의 `states`로 묶는다. 실제 Plan의 전공 입력 노드를 별도 최상위 검토 단계로 나열하지 않는다.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
