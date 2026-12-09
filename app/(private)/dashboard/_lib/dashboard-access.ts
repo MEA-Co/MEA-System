@@ -22,6 +22,24 @@ export const DASHBOARD_PAGES = {
 
 export type DashboardView = keyof typeof DASHBOARD_PAGES;
 
+// 대시보드 view가 아닌 독립 라우트로 이동하는 사이드바 링크. 표시 정책일 뿐이며,
+// 각 라우트가 실제 계정 역할로 접근을 다시 검증한다.
+export const DASHBOARD_EXTERNAL_LINKS = [
+  {
+    id: 'student-info',
+    label: '학생 정보 관리',
+    href: '/student-info',
+    group: 'members',
+    roles: ['admin', 'consultant_lead'],
+  },
+] as const satisfies ReadonlyArray<{
+  id: string;
+  label: string;
+  href: string;
+  group: (typeof DASHBOARD_GROUPS)[number]['id'];
+  roles: readonly MemberRole[];
+}>;
+
 type RolePages = Partial<Record<DashboardView, { sidebar: boolean }>>;
 
 // An entry grants page access. sidebar only controls menu visibility.
@@ -89,4 +107,10 @@ export function getDashboardNavigation(role: MemberRole) {
   return (Object.keys(pages) as DashboardView[])
     .filter((view) => pages[view]?.sidebar)
     .map((view) => ({ view, ...DASHBOARD_PAGES[view] }));
+}
+
+export function getDashboardExternalLinks(role: MemberRole) {
+  return DASHBOARD_EXTERNAL_LINKS.filter((link) =>
+    (link.roles as readonly MemberRole[]).includes(role),
+  );
 }

@@ -6,6 +6,7 @@ import {
   House,
   Megaphone,
   MessagesSquare,
+  NotebookText,
   UserRound,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -13,6 +14,7 @@ import Link from 'next/link';
 import {
   DASHBOARD_GROUPS,
   type DashboardView,
+  getDashboardExternalLinks,
   getDashboardNavigation,
 } from '@/app/(private)/dashboard/_lib/dashboard-access';
 import {
@@ -63,12 +65,14 @@ export function DashboardNavigation({
 }: DashboardNavigationProps) {
   const { setOpenMobile } = useSidebar();
   const pages = getDashboardNavigation(role);
+  const externalLinks = getDashboardExternalLinks(role);
   const { unreadIds, hasUnreadReviews } = useQuestionnaireNotifications();
   return (
     <nav aria-label="주 메뉴">
       {DASHBOARD_GROUPS.map((group) => {
         const items = pages.filter((page) => page.group === group.id);
-        if (!items.length) return null;
+        const links = externalLinks.filter((link) => link.group === group.id);
+        if (!items.length && !links.length) return null;
         return (
           <SidebarGroup key={group.id}>
             {group.label ? (
@@ -123,6 +127,21 @@ export function DashboardNavigation({
                     </SidebarMenuItem>
                   );
                 })}
+                {links.map((link) => (
+                  <SidebarMenuItem key={link.id}>
+                    <SidebarMenuButton
+                      render={
+                        <Link
+                          href={link.href}
+                          onClick={() => setOpenMobile(false)}
+                        />
+                      }
+                    >
+                      <NotebookText />
+                      <SidebarMenuLabel>{link.label}</SidebarMenuLabel>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
