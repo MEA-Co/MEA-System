@@ -7,9 +7,9 @@ import { AnnouncementsView } from '../_views/announcements/AnnouncementsView';
 import { ConsultantsView } from '../_views/consultants/ConsultantsView';
 import { ConsultingView } from '../_views/consulting/ConsultingView';
 import { ExplorationView } from '../_views/exploration/ExplorationView';
-import { MentorRoundView } from '../_views/mentor-round/MentorRoundView';
 import { ProfileView } from '../_views/profile/ProfileView';
 import { QuestionsView } from '../_views/questions/QuestionsView';
+import { StudentHomeView } from '../_views/student-home/StudentHomeView';
 import { StudentsView } from '../_views/students/StudentsView';
 import { StudyView } from '../_views/study/StudyView';
 
@@ -30,10 +30,13 @@ type ViewContext = {
 };
 
 // Keep server view imports out of the policy shared with client navigation.
+// D-020: 학생 홈은 시기별 로드맵·누적 기록(StudentHomeView)으로 전환했다.
+// 기존 멘토라운드(_views/mentor-round, features/mentor-round, api/mentor-round)는
+// 삭제하지 않고 보존하며, 화면 연결만 숨긴 상태다.
 const DASHBOARD_VIEWS = {
-  home: ({ userId }) => <MentorRoundView key={userId} userId={userId} />,
+  home: ({ userId }) => <StudentHomeView key={userId} userId={userId} />,
   'student-preview': ({ userId }) => (
-    <MentorRoundView key={'lead-preview:' + userId} userId={userId} preview />
+    <StudentHomeView key={'lead-preview:' + userId} userId={userId} preview />
   ),
   announcements: () => <AnnouncementsView />,
   profile: ({ name, role, studentPeriod }) => (
